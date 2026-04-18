@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veltro Agency | Elite Agentic Web</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #d4af37; --black: #050505; --dark: #111; --text-grey: #888; }
+        * { box-sizing: border-box; transition: 0.4s ease; margin: 0; padding: 0; }
+        body { background: var(--black); color: #fff; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        .gold-text { color: var(--gold); font-family: 'Playfair Display', serif; }
+        
+        /* Full Screen Navigation */
+        .menu-btn { position: fixed; top: 20px; right: 20px; font-size: 28px; color: var(--gold); cursor: pointer; z-index: 1001; background: rgba(0,0,0,0.8); padding: 10px; border-radius: 8px; border: 1px solid #222; }
+        
+        .side-nav { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(5, 5, 5, 0.98); /* Pitch black overlay */
+            z-index: 1000; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            gap: 40px; 
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.5s ease;
+        }
+        
+        .side-nav.active { 
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .side-nav a { 
+            color: #fff; 
+            text-decoration: none; 
+            font-size: 32px; /* Bade premium fonts */
+            font-weight: 700; 
+            text-transform: uppercase; 
+            letter-spacing: 5px; 
+            cursor: pointer; 
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .side-nav a:hover { color: var(--gold); transform: scale(1.1); }
+
+        /* Sections */
+        section { display: none; width: 100%; min-height: 100vh; padding: 80px 20px; text-align: center; }
+        section.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Buttons & Cards (Wahi purana solid design) */
+        .btn { padding: 15px 30px; border-radius: 5px; text-decoration: none; font-weight: bold; cursor: pointer; border: 1px solid var(--gold); text-transform: uppercase; display: inline-block; margin: 10px; font-size: 12px; }
+        .btn-gold { background: var(--gold); color: #000; }
+        .btn-outline { background: transparent; color: var(--gold); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; max-width: 1200px; margin: 40px auto; }
+        .card { background: var(--dark); border: 1px solid #222; border-radius: 15px; padding: 40px 25px; border-bottom: 3px solid var(--gold); position: relative; overflow: hidden; }
+        .price-list { list-style: none; text-align: left; margin: 20px 0; color: var(--text-grey); font-size: 14px; line-height: 2; }
+        .price-list li i { font-size: 14px; margin-right: 10px; color: var(--gold); }
+        .form-container { max-width: 600px; margin: 40px auto; background: var(--dark); padding: 40px; border-radius: 20px; border: 1px solid #222; text-align: left; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; color: var(--gold); margin-bottom: 8px; font-size: 13px; font-weight: 600; }
+        input, select, textarea { width: 100%; padding: 15px; background: #000; border: 1px solid #333; color: #fff; border-radius: 8px; font-family: inherit; }
+        .main-footer { padding: 60px 20px; background: #080808; border-top: 1px solid #1a1a1a; text-align: center; margin-top: 50px; }
+        .footer-socials { display: flex; justify-content: center; gap: 25px; margin-bottom: 25px; }
+        .footer-socials a { color: var(--gold); font-size: 24px; }
+    </style>
+</head>
+<body>
+
+    <div class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+    
+    <div class="side-nav" id="sideNav" onclick="closeMenu(event)">
+        <a onclick="showPage('home')">Home</a>
+        <a onclick="showPage('work')">Our Work</a>
+        <a onclick="showPage('pricing')">Pricing</a>
+        <a onclick="showPage('contact-page')">Contact</a>
+    </div>
+
+    <section id="home" class="active">
+        <div style="height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+            <h1 class="gold-text" style="font-size: clamp(50px, 15vw, 100px); letter-spacing: 12px;">VELTRO</h1>
+            <p style="letter-spacing: 6px; color: var(--text-grey); font-size: 12px;">AGENTIC WEB EXPERIENCES</p>
+            <div style="margin-top: 40px;">
+                <a onclick="showPage('work')" class="btn btn-gold">Explore Work</a>
+                <a onclick="showPage('contact-page')" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+        <h2 class="gold-text" style="font-size: 35px;">Why Veltro?</h2>
+        <div class="grid">
+            <div class="card"><i class="fas fa-gem"></i><h3 class="gold-text">Elite Aesthetics</h3><p>Tailored luxury designs.</p></div>
+            <div class="card"><i class="fas fa-robot"></i><h3 class="gold-text">Agentic Power</h3><p>Advanced AI agents.</p></div>
+            <div class="card"><i class="fas fa-bolt"></i><h3 class="gold-text">Global Speed</h3><p>Lightning performance.</p></div>
+        </div>
+    </section>
+
+    <section id="work">
+        <h2 class="gold-text" style="font-size: 40px;">Our Demos</h2>
+        <div class="grid">
+            <div class="card" style="padding: 10px;"><img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600" style="width:100%; height:220px; object-fit:cover; border-radius:10px;"><h3 class="gold-text">The Brews House</h3><a href="https://my-site-ecnjnfed-worldc579.wix-vibe-site.com" target="_blank" class="btn btn-gold" style="width:90%;">Live View</a></div>
+            <div class="card" style="padding: 10px;"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600" style="width:100%; height:220px; object-fit:cover; border-radius:10px;"><h3 class="gold-text">Ember & Oak</h3><a href="https://my-site-8azxsu25-worldc579.wix-vibe-site.com/" target="_blank" class="btn btn-gold" style="width:90%;">Live View</a></div>
+            <div class="card" style="padding: 10px;"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600" style="width:100%; height:220px; object-fit:cover; border-radius:10px;"><h3 class="gold-text">Verde Restaurant</h3><a href="https://my-site-rjiu3i1q-worldc579.wix-vibe-site.com/" target="_blank" class="btn btn-gold" style="width:90%;">Live View</a></div>
+        </div>
+        <div style="margin-top: 40px;">
+            <a href="https://wa.me/919766653504" class="btn btn-outline"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="https://www.instagram.com/veltro_agency" target="_blank" class="btn btn-outline"><i class="fab fa-instagram"></i> Instagram</a>
+        </div>
+    </section>
+
+    <section id="pricing">
+        <h2 class="gold-text" style="font-size: 40px;">The Investment</h2>
+        <div class="grid">
+            <div class="card"><h3 class="gold-text">Basic - $75</h3><ul class="price-list"><li><i class="fas fa-check"></i> 3 Pages</li><li><i class="fas fa-check"></i> Basic SEO</li></ul><a onclick="showPage('contact-page')" class="btn btn-outline">Start</a></div>
+            <div class="card" style="border-color: var(--gold);"><h3 class="gold-text">Medium - $150</h3><ul class="price-list"><li><i class="fas fa-check"></i> 7 Pages</li><li><i class="fas fa-check"></i> <b>FREE Domain</b></li></ul><a onclick="showPage('contact-page')" class="btn btn-gold">Start</a></div>
+            <div class="card"><h3 class="gold-text">Elite - $300</h3><ul class="price-list"><li><i class="fas fa-check"></i> Unlimited</li><li><i class="fas fa-check"></i> <b>AI Chatbot</b></li></ul><a onclick="showPage('contact-page')" class="btn btn-outline">Start</a></div>
+        </div>
+    </section>
+
+    <section id="contact-page">
+        <h2 class="gold-text" style="font-size: 40px;">Start Your Journey</h2>
+        <div class="form-container">
+            <form action="https://formspree.io/f/mojydgjd" method="POST">
+                <input type="text" name="name" placeholder="Full Name" style="margin-bottom:15px;" required>
+                <input type="email" name="email" placeholder="Email" style="margin-bottom:15px;" required>
+                <input type="text" name="country" placeholder="Country" style="margin-bottom:15px;" required>
+                <select name="plan" style="margin-bottom:15px;" required>
+                    <option value="" disabled selected>Select Plan</option>
+                    <option value="Basic">Basic ($75)</option>
+                    <option value="Medium">Medium ($150)</option>
+                    <option value="Elite">Elite ($300)</option>
+                </select>
+                <textarea name="message" rows="4" placeholder="Description" style="margin-bottom:15px;" required></textarea>
+                <button type="submit" class="btn btn-gold" style="width: 100%; margin: 0;">SEND INQUIRY</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-socials">
+            <a href="https://wa.me/919766653504"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.instagram.com/veltro_agency" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p class="footer-text">© 2026 VELTRO AGENCY</p>
+    </footer>
+
+    <script>
+        function toggleMenu() { 
+            document.getElementById('sideNav').classList.toggle('active'); 
+        }
+
+        // Click outside logic (Modified for Full Screen)
+        function closeMenu(event) {
+            // Agar link ki bajaye background pe click ho toh band kar do
+            if (event.target.id === 'sideNav') {
+                document.getElementById('sideNav').classList.remove('active');
+            }
+        }
+
+        function showPage(id) {
+            document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('sideNav').classList.remove('active'); // Page select karte hi menu band
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+                  </html>
+
